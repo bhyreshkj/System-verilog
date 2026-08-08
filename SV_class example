@@ -1,0 +1,59 @@
+class class_ex;
+  string x;
+  
+  task set(int i);
+    x=i;
+  endtask
+  
+  function int get();
+    return x;
+  endfunction
+  
+endclass
+
+module tb;
+  class_ex h1;
+  
+  initial begin
+    class_ex h2 = new();
+    h1 = new();
+    
+    h1.set(10);
+    h2.set(20);
+    
+    $display("value of x=%0d",h1.get());
+    $display("value of x=%0d",h2.get());
+  end
+endmodule
+
+//example with string
+/*
+class class_ex;
+  string x;
+  
+  task set(string i);
+    x=i;
+  endtask
+  
+  function string get();
+    return x;
+  endfunction
+  
+endclass
+
+module tb;
+  class_ex h1;
+  
+  initial begin
+    class_ex h2 = new();
+    h1 = new();
+    
+    h1.set("Nalina");
+    h2.set("Pramila");
+    
+    $display("value of x=%0s",h1.get());
+    $display("value of x=%0s",h2.get());
+  end
+endmodule
+
+*/
